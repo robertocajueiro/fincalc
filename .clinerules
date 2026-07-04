@@ -1,0 +1,23 @@
+# SDD — Spec-Driven Development
+
+## Spec em Primeiro Lugar
+Nunca escrever regras de negócio, controladores ou endpoints sem antes criar/atualizar os
+arquivos de especificação do projeto.
+
+## Revisão de Contrato
+Ao alterar a spec, interromper a tarefa e exibir o diff. Avançar apenas após aprovação explícita
+e textual do engenheiro.
+
+## Acoplado à Spec
+Usar unicamente classes, DTOs e interfaces geradas da especificação. Nenhuma propriedade
+ou endpoint fora do que está documentado.
+
+## Proteção de Dados
+Proibido enviar CPFs, nomes reais de pacientes ou credenciais ao LiteLLM Proxy. Usar somente
+mocks genéricos estruturados.
+
+## Mapeamento de Modelos por Fase
+- Especificação: `deepseek-r1-0528` ou `kimi-k2-thinking`
+- Geração de Contratos: `qwen3-coder-480b-a35b-instruct`
+- Testes de Schema: `qwen3-coder-480b-a35b-instruct`
+- Implementação: `qwen3-coder-480b-a35b-instruct` ou `llama-3.3-70b-instruct`

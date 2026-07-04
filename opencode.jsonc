@@ -1,0 +1,56 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [".agents/rules/ui.md", ".clinerules"],
+  "provider": {
+    "liteilm": {
+      "options": {
+        "baseURL": "https://playground-ia-sandbox.aiaas.mv.com.br/v1",
+        "apiKey": ""
+      },
+      "models": {
+        "gemma-4-26b-a4b-it": { "name": "Gemma 4 (26B IT)" },
+        "llama-3.3-70b-instruct": { "name": "Llama 3.3 (70B Instruct)" },
+        "llama-4-scout-17b-16e-instruct": { "name": "Llama 4 Scout (17B)" },
+        "deepseek-r1-0528": { "name": "DeepSeek R1 (0528)" },
+        "qwen3-coder-480b-a35b-instruct": { "name": "Qwen 3 Coder (480B)" },
+        "gpt-oss-120b": { "name": "GPT OSS (120B)" },
+        "glm-4.7": { "name": "GLM 4.7" },
+        "glm-5": { "name": "GLM 5" },
+        "kimi-k2-thinking": { "name": "Kimi K2 Thinking" },
+        "minimax-m2": { "name": "MiniMax M2" }
+      }
+    }
+  },
+  "command": {
+    "code_generation": {
+      "description": "Gerar Código Puro (Qwen 4898)",
+      "model": "liteilm/qwen3-coder-480b-a35b-instruct",
+      "template": "Gere apenas o código estrito solicitado, sem introduções ou explicações. Escreva de forma limpa, tipada e performática."
+    },
+    "bug_hunt": {
+      "description": "Caçar Bugs e Vulnerabilidades (DeepSeek R1)",
+      "model": "liteilm/deepseek-r1-0528",
+      "template": "Atue como um Engenheiro de Software Sênior e Especialista em Segurança. Analise minuciosamente o código selecionado e aponte falhas de lógica, concorrência, race conditions ou brechas"
+    },
+    "documentation": {
+      "description": "Escrever PRD ou Documentação Longa (Gemma 4)",
+      "model": "liteilm/gemma-4-26b-adb-it",
+      "template": "Escreva uma documentação técnica profunda ou PRD estruturado em Markdown para o escopo fornecido. Use tabelas e listas claras."
+    },
+    "explain_code": {
+      "description": "Explicar Código Didaticamente (Llama 3.3)",
+      "model": "liteilm/llama-3.3-70b-instruct",
+      "template": "Explique o funcionamento deste código passo a passo de forma extremamente didática e clara em português do Brasil."
+    },
+    "repo_scan": {
+      "description": "Mapear Arquivo no Contexto (Llama 4 Scout)",
+      "model": "liteilm/llama-4-scout-17b-16e-instruct",
+      "template": "Analise o contexto fornecido e identifique onde estão os gargalos ou onde as dependências principais desta lógica foram declaradas."
+    },
+    "architecture_brainstorm": {
+      "description": "Debater Arquitetura de Software (GPT OSS)",
+      "model": "liteilm/gpt-oss-120b",
+      "template": "Atue como Arquiteto de Software. Analise o escopo e sugira abordagens arquiteturais (Design Patterns, Clean Architecture) ideais para resolver este problema antes de codificarmos."
+    }
+  }
+}
